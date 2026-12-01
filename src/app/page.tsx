@@ -1,4 +1,5 @@
 import { SiteHeader } from '@/components/layout/site-header'
+import { HomeBooking, SiteFooter } from '@/components/layout/site-footer'
 import { HomeAbout } from '@/components/sections/home-about'
 import { HomeHero } from '@/components/sections/home-hero'
 import { HomeJournal } from '@/components/sections/home-journal'
@@ -19,7 +20,9 @@ export default function Home() {
         <HomeTestimonials />
         <HomeTrust />
         <HomeJournal />
+        <HomeBooking />
       </main>
+      <SiteFooter />
     </>
   )
 }
