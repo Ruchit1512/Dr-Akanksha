@@ -1,6 +1,7 @@
 import { SiteHeader } from '@/components/layout/site-header'
 import { HomeAbout } from '@/components/sections/home-about'
 import { HomeHero } from '@/components/sections/home-hero'
+import { HomeJournal } from '@/components/sections/home-journal'
 import { HomeServices } from '@/components/sections/home-services'
 import { HomeTestimonials } from '@/components/sections/home-testimonials'
 import { HomeTrust } from '@/components/sections/home-trust'
@@ -17,6 +18,7 @@ export default function Home() {
         <HomeServices />
         <HomeTestimonials />
         <HomeTrust />
+        <HomeJournal />
       </main>
     </>
   )
