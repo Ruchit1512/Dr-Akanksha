@@ -9,6 +9,11 @@ const statistics = [
   { label: 'Sessions conducted', value: 1500, suffix: '+' },
 ]
 
+const aboutStatistics = [
+  ...statistics,
+  { label: 'Wellbeing workshops', value: 20, suffix: '+' },
+]
+
 const formatNumber = new Intl.NumberFormat('en-IN')
 
 function Statistic({ label, value, suffix, inView, reduceMotion }: (typeof statistics)[number] & {
@@ -40,28 +45,34 @@ function Statistic({ label, value, suffix, inView, reduceMotion }: (typeof stati
   )
 }
 
-export function PracticeHighlights() {
+export function PracticeHighlights({ layout = 'card' }: { layout?: 'card' | 'strip' }) {
   const cardRef = useRef<HTMLDivElement>(null)
   const inView = useInView(cardRef, { amount: 0.4 })
   const reduceMotion = useReducedMotion()
+  const isStrip = layout === 'strip'
+  const headingId = isStrip ? 'about-statistics-title' : 'statistics-title'
 
   return (
-    <section aria-labelledby="statistics-title" className="site-container relative z-10 -mt-8 md:-mt-16">
+    <section aria-labelledby={headingId} className={isStrip ? 'bg-surface' : 'site-container relative z-10 -mt-8 md:-mt-16'}>
       <motion.div
         ref={cardRef}
         initial={false}
         animate={{ y: inView || reduceMotion ? 0 : 12 }}
         transition={{ duration: reduceMotion ? 0 : 0.55, ease: 'easeOut' }}
-        className="rounded-panel border border-forest/15 bg-sage px-gutter py-2 text-forest md:py-10"
+        className={isStrip
+          ? 'site-container py-10 text-forest motion-reduce:transform-none! md:py-16'
+          : 'rounded-panel border border-forest/15 bg-sage px-gutter py-2 text-forest md:py-10'}
       >
-        <h2 id="statistics-title" className="pt-3 text-center text-heading md:pt-0">
+        <h2 id={headingId} className={isStrip ? 'sr-only' : 'pt-3 text-center text-heading md:pt-0'}>
           The practice <span className="text-heading-accent">in numbers</span>
         </h2>
         <p className="mt-2 text-center text-xs font-semibold tracking-wide uppercase md:pb-4">
           Demo figures
         </p>
-        <ul className="grid divide-y divide-forest/25 text-center md:grid-cols-3 md:divide-x md:divide-y-0">
-          {statistics.map((statistic) => (
+        <ul className={isStrip
+          ? 'mt-2 grid grid-cols-2 gap-x-3 text-center md:grid-cols-4'
+          : 'grid divide-y divide-forest/25 text-center md:grid-cols-3 md:divide-x md:divide-y-0'}>
+          {(isStrip ? aboutStatistics : statistics).map((statistic) => (
             <Statistic key={statistic.label} {...statistic} inView={inView} reduceMotion={reduceMotion} />
           ))}
         </ul>

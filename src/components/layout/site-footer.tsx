@@ -5,7 +5,7 @@ import { FooterReveal } from '@/components/motion/footer-reveal'
 import { site } from '@/lib/constants/site'
 
 const pageLinks = [
-  { label: 'About', href: '/#about' },
+  { label: 'About', href: '/about' },
   { label: 'Services', href: '/#services' },
   { label: 'Journal', href: '/#journal' },
 ]
@@ -13,7 +13,7 @@ const pageLinks = [
 const practiceLinks = [
   { label: 'Practice in numbers', href: '/#statistics-title' },
   { label: 'Testimonials', href: '/#testimonials' },
-  { label: 'Back to top', href: '/#main-content' },
+  { label: 'Back to top', href: '#main-content' },
 ]
 
 const footerLink = 'underline-offset-4 hover:underline focus-visible:outline-surface'

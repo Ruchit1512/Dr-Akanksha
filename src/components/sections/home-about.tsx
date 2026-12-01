@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
+import Link from 'next/link'
 import { site } from '@/lib/constants/site'
 import { AboutVideo } from './about-video'
 
@@ -44,10 +45,10 @@ export function HomeAbout() {
           <p className="mt-4">
             The approach starts with listening. Together, you can make sense of what feels difficult and explore what support might be helpful, at a pace that feels right for you.
           </p>
-          <button type="button" disabled className="site-button site-button-secondary mt-6 gap-3">
-            Meet our team
+          <Link href="/about" className="site-button site-button-secondary mt-6 gap-3">
+            More about the practice
             <ArrowUpRight size={18} aria-hidden="true" />
-          </button>
+          </Link>
         </motion.div>
       </div>
     </section>

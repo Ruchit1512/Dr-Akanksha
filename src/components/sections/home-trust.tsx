@@ -28,12 +28,13 @@ const sequence: Variants = {
 
 const motionFallback = 'motion-reduce:opacity-100! motion-reduce:transform-none!'
 
-export function HomeTrust() {
+export function HomeTrust({ layout = 'photo' }: { layout?: 'photo' | 'cards' }) {
   const reduceMotion = useReducedMotion()
   const viewport = { amount: 0.2 } as const
+  const cardsOnly = layout === 'cards'
 
   return (
-    <section aria-labelledby="trust-title" className="overflow-x-clip bg-surface">
+    <section id="practice-values" aria-labelledby="trust-title" className="overflow-x-clip bg-surface">
       <div className="site-container py-section">
         <motion.div
           custom={0}
@@ -50,8 +51,8 @@ export function HomeTrust() {
           </h2>
         </motion.div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:gap-10">
-          <motion.div
+        <div className={cardsOnly ? 'mt-8' : 'mt-8 grid gap-6 md:grid-cols-2 lg:gap-10'}>
+          {!cardsOnly && <motion.div
             custom={-24}
             variants={reveal}
             initial={reduceMotion ? false : 'hidden'}
@@ -67,7 +68,7 @@ export function HomeTrust() {
               sizes="(min-width: 72rem) 33rem, (min-width: 48rem) 45vw, 94vw"
               className="object-cover"
             />
-          </motion.div>
+          </motion.div>}
 
           <motion.ul
             variants={sequence}
@@ -75,14 +76,18 @@ export function HomeTrust() {
             animate={reduceMotion ? 'visible' : 'hidden'}
             whileInView="visible"
             viewport={viewport}
-            className="grid gap-3"
+            className={cardsOnly ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5' : 'grid gap-3'}
           >
             {principles.map(({ title, description, icon: Icon }, index) => (
               <motion.li
                 key={title}
-                custom={24}
+                custom={cardsOnly ? 0 : 24}
                 variants={reveal}
-                className={`grid grid-cols-[auto_1fr] items-start gap-3 rounded-panel border p-4 sm:gap-4 sm:p-5 ${motionFallback} ${
+                className={`rounded-panel border p-4 sm:p-5 ${motionFallback} ${
+                  cardsOnly
+                    ? 'flex min-h-48 flex-col justify-between gap-6'
+                    : 'grid grid-cols-[auto_1fr] items-start gap-3 sm:gap-4'
+                } ${
                   index === 0 ? 'border-forest bg-forest text-surface' : 'border-beige bg-canvas text-forest'
                 }`}
               >
