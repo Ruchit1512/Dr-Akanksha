@@ -1,1 +1,59 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-canvas: #f7f5ef;
+  --color-sage: #a8b5a0;
+  --color-forest: #263b32;
+  --color-beige: #eae5d9;
+  --color-ink: #343a36;
+  --color-surface: #fffdf8;
+
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --text-display: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  --text-display--line-height: 1.08;
+  --text-heading: clamp(1.875rem, 1.5rem + 1.5vw, 3rem);
+  --text-heading--line-height: 1.15;
+  --container-content: 72rem;
+  --container-prose: 65ch;
+  --spacing-gutter: clamp(1.25rem, 0.75rem + 2vw, 3rem);
+  --spacing-section: clamp(3rem, 2rem + 4vw, 7rem);
+  --radius-panel: 1.25rem;
+  --radius-control: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink leading-relaxed;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6) {
+    @apply font-serif text-forest;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-forest;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-content px-gutter;
+  }
+
+  .site-panel {
+    @apply rounded-panel border border-beige bg-surface p-gutter;
+  }
+
+  .site-button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-control border px-5 py-2.5 text-center font-semibold motion-safe:transition-colors;
+  }
+
+  .site-button-primary {
+    @apply border-forest bg-forest text-surface hover:bg-ink;
+  }
+
+  .site-button-secondary {
+    @apply border-forest bg-transparent text-forest hover:bg-beige;
+  }
+}

@@ -2,8 +2,8 @@ import { site } from '@/lib/constants/site'
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl p-8">
-      <h1 className="text-3xl font-semibold">{site.name}</h1>
+    <main className="site-container py-section">
+      <h1 className="max-w-prose text-display">{site.name}</h1>
     </main>
   )
 }
