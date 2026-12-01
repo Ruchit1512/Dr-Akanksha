@@ -3,6 +3,7 @@ import { HomeAbout } from '@/components/sections/home-about'
 import { HomeHero } from '@/components/sections/home-hero'
 import { HomeServices } from '@/components/sections/home-services'
 import { HomeTestimonials } from '@/components/sections/home-testimonials'
+import { HomeTrust } from '@/components/sections/home-trust'
 import { PracticeHighlights } from '@/components/sections/practice-highlights'
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
         <HomeAbout />
         <HomeServices />
         <HomeTestimonials />
+        <HomeTrust />
       </main>
     </>
   )
