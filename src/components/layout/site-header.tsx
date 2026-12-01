@@ -2,7 +2,7 @@ import { Menu } from 'lucide-react'
 import Link from 'next/link'
 import { site } from '@/lib/constants/site'
 
-const upcomingPages = ['About', 'Services', 'Our Team', 'Journal', 'Contact']
+const upcomingPages = ['Services', 'Our Team', 'Journal', 'Contact']
 
 function NavigationLinks() {
   return (
@@ -10,6 +10,11 @@ function NavigationLinks() {
       <li>
         <Link href="/" aria-current="page" className="block underline underline-offset-4 lg:focus-visible:outline-surface">
           Home
+        </Link>
+      </li>
+      <li>
+        <Link href="/#about" className="block hover:underline underline-offset-4 lg:focus-visible:outline-surface">
+          About
         </Link>
       </li>
       {upcomingPages.map((label) => (
