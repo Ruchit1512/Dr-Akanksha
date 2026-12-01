@@ -2,7 +2,7 @@ import { Menu } from 'lucide-react'
 import Link from 'next/link'
 import { site } from '@/lib/constants/site'
 
-const upcomingPages = ['Services', 'Our Team', 'Journal', 'Contact']
+const upcomingPages = ['Our Team', 'Journal', 'Contact']
 
 function NavigationLinks() {
   return (
@@ -17,6 +17,11 @@ function NavigationLinks() {
           About
         </Link>
       </li>
+      <li>
+        <Link href="/#services" className="block hover:underline underline-offset-4 lg:focus-visible:outline-surface">
+          Services
+        </Link>
+      </li>
       {upcomingPages.map((label) => (
         <li key={label}>
           <span role="link" aria-disabled="true" className="opacity-85">{label}</span>
@@ -28,7 +33,7 @@ function NavigationLinks() {
 
 export function SiteHeader() {
   return (
-    <header className="absolute inset-x-0 top-0 z-20 text-surface">
+    <header className="header-scroll-fade absolute inset-x-0 top-0 z-20 text-surface">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:text-forest"

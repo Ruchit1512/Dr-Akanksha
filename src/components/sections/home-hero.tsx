@@ -15,7 +15,7 @@ export function HomeHero() {
       <Image src={poster} alt="" fill preload sizes="100vw" className="object-cover" />
       <HeroBackgroundVideo src={videoSource} />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/65 via-black/60 to-black/85" />
-      <div className="site-container hero-entrance relative pt-32 pb-28 text-center text-surface md:pb-40">
+      <div className="site-container hero-entrance hero-scroll-fade relative pt-32 pb-28 text-center text-surface md:pb-40">
         <p className="mb-3 text-sm font-semibold tracking-[0.18em] text-sage uppercase [--entrance-delay:600ms]">Psychology &amp; counselling</p>
         <h1 id="hero-title" className="mx-auto max-w-[24ch] text-display text-balance text-surface [--entrance-delay:1200ms]">
           A space to talk, reflect, and find support.

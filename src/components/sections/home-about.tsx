@@ -7,14 +7,18 @@ import { AboutVideo } from './about-video'
 
 export function HomeAbout() {
   const reduceMotion = useReducedMotion()
-  const viewport = { once: true, amount: 0.2 } as const
+  const viewport = { amount: 0.2 } as const
+  const visible = { opacity: 1, x: 0 }
+  const hiddenLeft = { opacity: 0, x: -24 }
+  const hiddenRight = { opacity: 0, x: 24 }
 
   return (
     <section id="about" aria-labelledby="about-title" className="site-container overflow-x-clip py-section">
       <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={reduceMotion ? false : hiddenLeft}
+          animate={reduceMotion ? visible : hiddenLeft}
+          whileInView={visible}
           viewport={viewport}
           transition={{ duration: reduceMotion ? 0 : 0.7, ease: 'easeOut' }}
           className="relative isolate pb-5 pl-5 focus-within:transform-none! focus-within:opacity-100! motion-reduce:transform-none! motion-reduce:opacity-100! sm:pb-8 sm:pl-8"
@@ -23,8 +27,9 @@ export function HomeAbout() {
           <AboutVideo />
         </motion.div>
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={reduceMotion ? false : hiddenRight}
+          animate={reduceMotion ? visible : hiddenRight}
+          whileInView={visible}
           viewport={viewport}
           transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.15, ease: 'easeOut' }}
           className="max-w-prose motion-reduce:transform-none! motion-reduce:opacity-100!"

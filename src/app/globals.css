@@ -59,6 +59,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .header-scroll-fade:not(:focus-within),
+    .hero-scroll-fade {
+      animation: homepage-scroll-fade linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    @keyframes homepage-scroll-fade {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+  }
+
   .header-entrance {
     --entrance-offset: -0.625rem;
     animation: homepage-entrance 600ms ease-out both;

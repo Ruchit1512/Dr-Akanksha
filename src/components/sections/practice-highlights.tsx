@@ -20,8 +20,11 @@ function Statistic({ label, value, suffix, inView, reduceMotion }: (typeof stati
   const total = formatNumber.format(value) + suffix
 
   useEffect(() => {
-    if (!inView || reduceMotion) return
-    const animation = animate(count, value, { duration: 1.6, ease: 'easeOut' })
+    if (reduceMotion) return
+    const animation = animate(count, inView ? value : 0, {
+      duration: inView ? 1.6 : 0.45,
+      ease: 'easeOut',
+    })
     return () => animation.stop()
   }, [count, inView, reduceMotion, value])
 
@@ -39,7 +42,7 @@ function Statistic({ label, value, suffix, inView, reduceMotion }: (typeof stati
 
 export function PracticeHighlights() {
   const cardRef = useRef<HTMLDivElement>(null)
-  const inView = useInView(cardRef, { once: true, amount: 0.25 })
+  const inView = useInView(cardRef, { amount: 0.4 })
   const reduceMotion = useReducedMotion()
 
   return (
