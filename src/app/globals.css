@@ -57,3 +57,27 @@
     @apply border-forest bg-transparent text-forest hover:bg-beige;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-entrance {
+    --entrance-offset: -0.625rem;
+    animation: homepage-entrance 600ms ease-out both;
+  }
+
+  .hero-entrance > * {
+    --entrance-offset: 1rem;
+    animation: homepage-entrance 600ms cubic-bezier(0.22, 1, 0.36, 1) var(--entrance-delay) both;
+  }
+
+  @keyframes homepage-entrance {
+    from {
+      opacity: 0;
+      transform: translateY(var(--entrance-offset));
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

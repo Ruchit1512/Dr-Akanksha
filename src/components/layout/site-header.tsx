@@ -1,0 +1,55 @@
+import { Menu } from 'lucide-react'
+import Link from 'next/link'
+import { site } from '@/lib/constants/site'
+
+const upcomingPages = ['About', 'Services', 'Our Team', 'Journal', 'Contact']
+
+function NavigationLinks() {
+  return (
+    <ul className="flex flex-col gap-4 text-sm font-medium lg:flex-row lg:items-center lg:gap-6">
+      <li>
+        <Link href="/" aria-current="page" className="block underline underline-offset-4 lg:focus-visible:outline-surface">
+          Home
+        </Link>
+      </li>
+      {upcomingPages.map((label) => (
+        <li key={label}>
+          <span role="link" aria-disabled="true" className="opacity-85">{label}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function SiteHeader() {
+  return (
+    <header className="absolute inset-x-0 top-0 z-20 text-surface">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:rounded-control focus:bg-surface focus:px-4 focus:py-2 focus:text-forest"
+      >
+        Skip to content
+      </a>
+      <div className="site-container header-entrance flex min-h-20 items-center justify-between gap-5">
+        <Link href="/" className="font-serif text-2xl focus-visible:outline-surface">
+          {site.name}
+        </Link>
+        <nav aria-label="Main navigation" className="hidden lg:block">
+          <NavigationLinks />
+        </nav>
+        <details className="relative lg:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-control border border-surface/70 px-3 text-sm font-medium focus-visible:outline-surface [&::-webkit-details-marker]:hidden">
+            <Menu aria-hidden="true" size={18} />
+            Menu
+          </summary>
+          <nav
+            aria-label="Main navigation"
+            className="absolute right-0 z-10 mt-2 w-60 rounded-panel border border-beige bg-surface p-5 text-forest shadow-sm"
+          >
+            <NavigationLinks />
+          </nav>
+        </details>
+      </div>
+    </header>
+  )
+}

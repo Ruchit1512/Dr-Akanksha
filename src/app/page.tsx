@@ -1,9 +1,13 @@
-import { site } from '@/lib/constants/site'
+import { SiteHeader } from '@/components/layout/site-header'
+import { HomeHero } from '@/components/sections/home-hero'
 
 export default function Home() {
   return (
-    <main className="site-container py-section">
-      <h1 className="max-w-prose text-display">{site.name}</h1>
-    </main>
+    <>
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1}>
+        <HomeHero />
+      </main>
+    </>
   )
 }
