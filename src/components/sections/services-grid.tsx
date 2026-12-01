@@ -3,12 +3,12 @@ import Image from 'next/image'
 import { FooterReveal } from '@/components/motion/footer-reveal'
 
 const topics = [
-  { title: 'Individual counselling', description: 'Talk through what’s on your mind and reflect on patterns in everyday life.', image: '/images/services-counselling.webp', icon: MessageCircle },
-  { title: 'Relationships', description: 'Explore communication, boundaries, and what you need from your relationships.', image: '/images/services-relationships.webp', icon: Users },
-  { title: 'Life transitions', description: 'Make space to reflect on change and think about what might help you take your next step.', image: '/images/services-transitions.webp', icon: Compass },
-  { title: 'Stress and worry', description: 'Talk about what feels overwhelming and consider ways to respond to everyday pressures.', image: '/images/services-stress.webp', icon: Brain },
-  { title: 'Emotional wellbeing', description: 'Explore the feelings that come up in your day and what those experiences mean to you.', image: '/images/trust-conversation.webp', icon: HeartHandshake },
-  { title: 'Personal growth', description: 'Reflect on what matters to you and identify changes you’d like to work toward.', image: '/images/hero-counselling-room.webp', icon: Leaf },
+  { title: 'Supportive counselling', description: 'Counselling and psychosocial support within a hospital psychiatry setting.', image: '/images/services-counselling.webp', icon: MessageCircle },
+  { title: 'Patient and family communication', description: 'Experience communicating with patients and families as part of coordinated care.', image: '/images/services-relationships.webp', icon: Users },
+  { title: 'Child and adolescent mental health', description: 'Internship exposure to developmental, behavioural, and learning concerns.', image: '/images/services-transitions.webp', icon: Compass },
+  { title: 'Assessment and formulation', description: 'Experience with psychological assessment, clinical observation, and case discussions.', image: '/images/services-stress.webp', icon: Brain },
+  { title: 'Psychoeducation', description: 'Mental health education in hospital, student, and community settings.', image: '/images/trust-conversation.webp', icon: HeartHandshake },
+  { title: 'Community outreach', description: 'Mental health awareness sessions, screening camps, and outreach in Bhopal.', image: '/images/hero-counselling-room.webp', icon: Leaf },
 ]
 
 export function ServicesGrid() {
@@ -18,9 +18,9 @@ export function ServicesGrid() {
         <FooterReveal className="text-center">
           <p className="mb-3 text-sm font-semibold tracking-[0.16em] text-forest uppercase">Counselling services</p>
           <h2 id="service-grid-title" className="text-heading text-balance">
-            Support for <span className="text-heading-accent">different stages of life</span>
+            Areas of <span className="text-heading-accent">clinical work</span>
           </h2>
-          <p className="mt-3">Topics you might wish to explore in counselling.</p>
+          <p className="mt-3">Experience across counselling, hospital care, and community mental health.</p>
         </FooterReveal>
         <ul className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {topics.map(({ title, description, image, icon: Icon }, index) => (

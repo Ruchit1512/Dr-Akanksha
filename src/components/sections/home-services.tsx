@@ -8,26 +8,26 @@ import styles from './home-services.module.css'
 
 const supportTopics = [
   {
-    title: 'Individual counselling',
-    description: 'Space to talk through what’s on your mind and reflect on patterns in everyday life.',
+    title: 'Supportive counselling',
+    description: 'Counselling and psychological support within a hospital psychiatry setting.',
     icon: Brain,
     image: '/images/services-counselling.webp',
   },
   {
-    title: 'Relationships',
-    description: 'Explore communication, boundaries, and what you need from the relationships in your life.',
+    title: 'Coordinated patient care',
+    description: 'Work with patients, families, and multidisciplinary mental-health teams.',
     icon: Users,
     image: '/images/services-relationships.webp',
   },
   {
-    title: 'Stress and worry',
-    description: 'Make sense of what feels overwhelming and consider ways to respond to everyday pressures.',
+    title: 'Psychoeducation',
+    description: 'Mental health education for patients, students, and the wider community.',
     icon: HeartHandshake,
     image: '/images/services-stress.webp',
   },
   {
-    title: 'Life transitions',
-    description: 'Reflect on change and consider what might help you take your next step.',
+    title: 'Child development',
+    description: 'Clinical exposure to developmental, behavioural, and learning concerns.',
     icon: Compass,
     image: '/images/services-transitions.webp',
   },
@@ -94,9 +94,9 @@ export function HomeServices() {
         >
           <p className="mb-3 text-sm font-semibold tracking-[0.16em] text-forest uppercase">Counselling services</p>
           <h2 id="services-title" className="text-heading text-balance">
-            <span className="text-heading-accent">Support</span> through life’s changes
+            <span className="text-heading-accent">Counselling</span> and clinical support
           </h2>
-          <p className="mt-2 text-sm">Topics you might wish to explore in counselling.</p>
+          <p className="mt-2 text-sm">Experience in hospital, child development, and community settings.</p>
           <ol className={`${styles.cards} mt-6 md:mt-8`}>
             {supportTopics.map((topic, index) => (
               <SupportCard key={topic.title} topic={topic} index={index} progress={scrollYProgress} />

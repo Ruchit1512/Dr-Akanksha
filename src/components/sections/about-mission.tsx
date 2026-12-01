@@ -27,7 +27,7 @@ export function AboutMission() {
               What <span className="text-heading-accent">guides our practice</span>
             </h2>
             <p className="mt-4 max-w-prose">
-              Counselling begins with a conversation. What matters to you, how you want to use the time, and what you hope to understand all help shape that conversation.
+              Dr. Akanksha’s experience brings together hospital-based counselling, psychoeducation, and community mental health. Reflective listening and cultural sensitivity guide how she works with people and clinical teams.
             </p>
           </FooterReveal>
           <FooterReveal delay={0.22} className="mt-6 border-b border-beige pb-5">

@@ -3,34 +3,11 @@
 import { motion, useReducedMotion, type Variants } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { useRef, useState } from 'react'
+import { blogPosts } from '@/data/blog-posts'
 
-const previews = [
-  {
-    category: 'Everyday wellbeing',
-    title: 'Making time to check in with yourself',
-    summary: 'A reflection on noticing how your days feel and making room for a moment of pause.',
-    image: '/images/services-stress.webp',
-  },
-  {
-    category: 'Stress and worry',
-    title: 'When everyday worries feel louder',
-    summary: 'An introduction to noticing what tends to bring worry into focus.',
-    image: '/images/services-transitions.webp',
-  },
-  {
-    category: 'Counselling',
-    title: 'What a first counselling conversation can look like',
-    summary: 'A look at the questions you can bring and what you might want to talk about first.',
-    image: '/images/services-counselling.webp',
-  },
-  {
-    category: 'Relationships',
-    title: 'Making space for better conversations',
-    summary: 'A reflection on listening, making yourself heard, and staying curious about another person’s point of view.',
-    image: '/images/services-relationships.webp',
-  },
-]
+const previews = blogPosts.slice(0, 4)
 
 const revealStep: Variants = {
   hidden: { opacity: 0, y: 28, transition: { duration: 0.25 } },
@@ -100,6 +77,9 @@ export function HomeJournal() {
               <p className="text-sm font-semibold tracking-[0.12em] text-heading-accent-light uppercase">{featured.category}</p>
               <h3 id="journal-feature-title" className="mt-2 max-w-[24ch] text-3xl text-balance text-surface lg:text-4xl">{featured.title}</h3>
               <p className="mt-3 max-w-prose text-sm sm:text-base">{featured.summary}</p>
+              <Link href={`/blog/${featured.slug}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-heading-accent-light underline underline-offset-4 focus-visible:outline-surface">
+                Read article <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </motion.article>
           <ul aria-label="More journal previews" className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">

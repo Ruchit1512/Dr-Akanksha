@@ -4,7 +4,7 @@ import { HomeAbout } from '@/components/sections/home-about'
 import { HomeHero } from '@/components/sections/home-hero'
 import { HomeJournal } from '@/components/sections/home-journal'
 import { HomeServices } from '@/components/sections/home-services'
-import { HomeTestimonials } from '@/components/sections/home-testimonials'
+import { HomeOutreach } from '@/components/sections/home-outreach'
 import { HomeTrust } from '@/components/sections/home-trust'
 import { PracticeHighlights } from '@/components/sections/practice-highlights'
 
@@ -17,7 +17,7 @@ export default function Home() {
         <PracticeHighlights />
         <HomeAbout />
         <HomeServices />
-        <HomeTestimonials />
+        <HomeOutreach />
         <HomeTrust />
         <HomeJournal />
         <HomeBooking />

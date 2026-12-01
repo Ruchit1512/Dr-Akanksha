@@ -40,10 +40,10 @@ export function HomeAbout() {
             <span className="text-heading-accent">A listening ear</span> and space to reflect
           </h2>
           <p className="mt-5 text-lg">
-            Counselling offers time to talk through what you’re experiencing and reflect on how it affects your everyday life.
+            {site.fullName} works as a Clinical Counsellor in the Department of Psychiatry at RKMCH, Bhopal.
           </p>
           <p className="mt-4">
-            The approach starts with listening. Together, you can make sense of what feels difficult and explore what support might be helpful, at a pace that feels right for you.
+            Her background spans dentistry, psychology, and rehabilitation psychology. She is pursuing part-time doctoral research in Cognitive Science at MANIT Bhopal.
           </p>
           <Link href="/about" className="site-button site-button-secondary mt-6 gap-3">
             More about the practice

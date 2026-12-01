@@ -11,11 +11,11 @@ const principles = [
   { title: 'Support shaped around you', description: 'Reflect on what you want from counselling and revisit your goals as things change.', icon: Compass },
 ]
 
-const referenceCards = [
-  { title: 'Licensed & Experienced Therapists', description: 'Our certified therapists bring years of experience and deep expertise to every session.', icon: BadgeCheck },
-  { title: 'Private & Safe Environment', description: 'Your privacy is our priority — we provide a secure, judgment-free space for healing.', icon: CircleCheckBig },
-  { title: 'Evidence-Based Techniques', description: 'We use proven, research-backed therapeutic approaches to ensure effective treatment.', icon: Brain },
-  { title: 'Personalized Care Plans', description: 'Each care plan is thoughtfully tailored to your unique needs and goals.', icon: ClipboardCheck },
+const experienceCards = [
+  { title: 'Hospital-based counselling', description: 'Clinical counselling in the Department of Psychiatry at RKMCH, Bhopal.', icon: BadgeCheck },
+  { title: 'Multidisciplinary care', description: 'Collaboration with clinical teams on assessment, case discussions, and coordinated patient care.', icon: CircleCheckBig },
+  { title: 'Psychology and cognitive science', description: 'A master’s in psychology and ongoing part-time doctoral research in Cognitive Science at MANIT Bhopal.', icon: Brain },
+  { title: 'Psychoeducation and outreach', description: 'Mental health workshops, awareness campaigns, and community screening camps.', icon: ClipboardCheck },
 ]
 
 const reveal: Variants = {
@@ -53,18 +53,13 @@ export function HomeTrust({ layout = 'photo' }: { layout?: 'photo' | 'cards' }) 
           className={motionFallback}
         >
           <p className="mb-3 text-sm font-semibold tracking-[0.16em] text-forest uppercase">
-            {cardsOnly ? 'Why patients trust us' : 'Why choose this practice'}
+            Why choose this practice
           </p>
           <h2 id="trust-title" className={`text-heading text-balance ${cardsOnly ? 'max-w-[30ch]' : 'max-w-[24ch]'}`}>
             {cardsOnly
-              ? <>Building Health With <span className="text-heading-accent">Care, Experience, And Innovation</span></>
+              ? <>Clinical experience and <span className="text-heading-accent">community care</span></>
               : <>Counselling that starts with <span className="text-heading-accent">listening</span></>}
           </h2>
-          {cardsOnly && (
-            <p id="trust-preview-note" className="mt-3 text-sm text-ink">
-              Demo copy for design review. Credentials and treatment claims are pending verification.
-            </p>
-          )}
         </motion.div>
 
         <div className={cardsOnly ? 'mt-8' : 'mt-8 grid gap-6 md:grid-cols-2 lg:gap-10'}>
@@ -87,7 +82,6 @@ export function HomeTrust({ layout = 'photo' }: { layout?: 'photo' | 'cards' }) 
           </motion.div>}
 
           <motion.ul
-            aria-describedby={cardsOnly ? 'trust-preview-note' : undefined}
             variants={sequence}
             initial={reduceMotion ? false : 'hidden'}
             animate={reduceMotion ? 'visible' : 'hidden'}
@@ -95,7 +89,7 @@ export function HomeTrust({ layout = 'photo' }: { layout?: 'photo' | 'cards' }) 
             viewport={viewport}
             className={cardsOnly ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5' : 'grid gap-3'}
           >
-            {(cardsOnly ? referenceCards : principles).map(({ title, description, icon: Icon }, index) => (
+            {(cardsOnly ? experienceCards : principles).map(({ title, description, icon: Icon }, index) => (
               <motion.li
                 key={title}
                 custom={cardsOnly ? 0 : 24}

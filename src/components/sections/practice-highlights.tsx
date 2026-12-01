@@ -2,16 +2,17 @@
 
 import { animate, motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
 import { useEffect, useRef } from 'react'
+import { outreach, research } from '@/data/practice'
 
 const statistics = [
-  { label: 'Years in practice', value: 10, suffix: '+' },
-  { label: 'Clients supported', value: 500, suffix: '+' },
-  { label: 'Sessions conducted', value: 1500, suffix: '+' },
+  { label: 'Documented outreach events', value: outreach.length, suffix: '' },
+  { label: 'Hospital and medical college settings', value: 3, suffix: '' },
+  { label: 'Ongoing research projects', value: research.length, suffix: '' },
 ]
 
 const aboutStatistics = [
   ...statistics,
-  { label: 'Wellbeing workshops', value: 20, suffix: '+' },
+  { label: 'Languages listed, including French A1', value: 3, suffix: '' },
 ]
 
 const formatNumber = new Intl.NumberFormat('en-IN')
@@ -66,9 +67,6 @@ export function PracticeHighlights({ layout = 'card' }: { layout?: 'card' | 'str
         <h2 id={headingId} className={isStrip ? 'sr-only' : 'pt-3 text-center text-heading md:pt-0'}>
           The practice <span className="text-heading-accent">in numbers</span>
         </h2>
-        <p className="mt-2 text-center text-xs font-semibold tracking-wide uppercase md:pb-4">
-          Demo figures
-        </p>
         <ul className={isStrip
           ? 'mt-2 grid grid-cols-2 gap-x-3 text-center md:grid-cols-4'
           : 'grid divide-y divide-forest/25 text-center md:grid-cols-3 md:divide-x md:divide-y-0'}>

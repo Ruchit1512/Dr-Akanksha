@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 }
 
 const contactDetails = [
-  { label: 'Phone', detail: 'Number to be confirmed', icon: Phone },
-  { label: 'Email', detail: 'Address to be confirmed', icon: Mail },
+  { label: 'Phone', detail: site.phone, href: site.phoneHref, icon: Phone },
+  { label: 'Email', detail: site.email, href: `mailto:${site.email}`, icon: Mail },
 ]
 
 export default function ContactPage() {
@@ -45,14 +45,16 @@ export default function ContactPage() {
               </FooterReveal>
               <FooterReveal delay={0.14}>
                 <dl className="grid gap-4 sm:grid-cols-2">
-                  {contactDetails.map(({ label, detail, icon: Icon }) => (
+                  {contactDetails.map(({ label, detail, href, icon: Icon }) => (
                     <div key={label} className="grid grid-cols-[auto_1fr] items-center gap-3">
                       <span className="grid size-11 place-items-center rounded-control bg-sage text-forest">
                         <Icon size={20} aria-hidden="true" />
                       </span>
                       <div>
                         <dt className="text-sm font-semibold">{label}</dt>
-                        <dd className="text-sm text-surface/85">{detail}</dd>
+                        <dd className="text-sm break-all text-surface/85">
+                          <a href={href} className="underline underline-offset-4 focus-visible:outline-surface">{detail}</a>
+                        </dd>
                       </div>
                     </div>
                   ))}

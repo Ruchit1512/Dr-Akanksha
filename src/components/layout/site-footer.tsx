@@ -13,7 +13,7 @@ const pageLinks = [
 
 const practiceLinks = [
   { label: 'Practice in numbers', href: '/#statistics-title' },
-  { label: 'Testimonials', href: '/#testimonials' },
+  { label: 'Community outreach', href: '/#outreach' },
   { label: 'Back to top', href: '#main-content' },
 ]
 
@@ -37,13 +37,12 @@ export function HomeBooking() {
           </h2>
         </FooterReveal>
         <FooterReveal delay={0.2}>
-          <button type="button" disabled className="site-button gap-3 border-sage bg-sage py-1.5 pr-1.5 text-forest">
-            Book a consultation
+          <Link href="/contact" className="site-button gap-3 border-sage bg-sage py-1.5 pr-1.5 text-forest hover:bg-beige focus-visible:outline-surface">
+            Ask about a consultation
             <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface">
               <ArrowUpRight size={18} aria-hidden="true" />
             </span>
-          </button>
-          <p className="mt-2 text-sm text-surface/85">Online booking coming soon.</p>
+          </Link>
         </FooterReveal>
       </div>
     </section>
@@ -58,7 +57,7 @@ export function SiteFooter() {
           <FooterReveal className="col-span-2 lg:col-span-1">
             <Link href="/" className={`font-serif text-3xl ${footerLink}`}>{site.name}</Link>
             <p className="mt-4 max-w-[29ch] text-sm text-surface/85">
-              A space to talk through what’s on your mind and explore what support could look like for you.
+              {site.fullName} is a Clinical Counsellor and Cognitive Science PhD Scholar based in Bhopal.
             </p>
           </FooterReveal>
           <FooterReveal delay={0.12}>
@@ -82,19 +81,11 @@ export function SiteFooter() {
             </nav>
           </FooterReveal>
           <FooterReveal className="col-span-2 lg:col-span-1" delay={0.36}>
-            <h2 className="text-lg text-surface">Practice <span className="text-heading-accent-light">updates</span></h2>
-            <div className="mt-3 flex max-w-md flex-wrap items-end gap-3">
-              <label className="min-w-35 flex-1 text-sm text-surface/85">
-                Email address
-                <input
-                  type="email"
-                  disabled
-                  className="mt-1 min-h-11 w-full border-b border-surface/50 bg-transparent px-1 text-surface"
-                />
-              </label>
-              <button type="button" disabled className="site-button border-sage bg-sage text-forest">Subscribe</button>
-            </div>
-            <p className="mt-3 text-sm text-surface/85">Email signup coming soon.</p>
+            <h2 className="text-lg text-surface">Get in <span className="text-heading-accent-light">touch</span></h2>
+            <ul className="mt-3 space-y-2 text-sm text-surface/85">
+              <li><a href={site.phoneHref} className={footerLink}>{site.phone}</a></li>
+              <li><a href={`mailto:${site.email}`} className={`break-all ${footerLink}`}>{site.email}</a></li>
+            </ul>
           </FooterReveal>
         </div>
         <p className="mt-10 border-t border-surface/25 pt-5 text-sm text-surface/85">

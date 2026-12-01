@@ -4,7 +4,7 @@ import { FooterReveal } from '@/components/motion/footer-reveal'
 const questions = [
   {
     question: 'What types of issues do you help clients with?',
-    answer: 'Topics you might bring to counselling include stress, worry, relationship concerns, life changes, and emotional wellbeing. You can ask whether the practice can support your specific concerns.',
+    answer: 'Dr. Akanksha’s experience includes supportive counselling, psychoeducation, and child and adolescent mental health. Contact the practice to ask whether it can support your specific concerns.',
   },
   {
     question: 'How do I know if counselling is right for me?',
