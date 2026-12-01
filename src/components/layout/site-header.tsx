@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { site } from '@/lib/constants/site'
 
 const upcomingPages = ['Our Team', 'Contact']
-type CurrentPage = 'home' | 'about'
+type CurrentPage = 'home' | 'about' | 'services'
 
 function NavigationLinks({ currentPage }: { currentPage: CurrentPage }) {
   return (
@@ -19,7 +19,7 @@ function NavigationLinks({ currentPage }: { currentPage: CurrentPage }) {
         </Link>
       </li>
       <li>
-        <Link href="/#services" className="block hover:underline underline-offset-4 lg:focus-visible:outline-surface">
+        <Link href="/services" aria-current={currentPage === 'services' ? 'page' : undefined} className="block underline-offset-4 hover:underline aria-[current=page]:underline lg:focus-visible:outline-surface">
           Services
         </Link>
       </li>

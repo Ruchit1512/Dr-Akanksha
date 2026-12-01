@@ -6,7 +6,7 @@ import { site } from '@/lib/constants/site'
 
 const pageLinks = [
   { label: 'About', href: '/about' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Journal', href: '/#journal' },
 ]
 
