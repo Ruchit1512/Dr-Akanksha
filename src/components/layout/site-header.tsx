@@ -2,8 +2,7 @@ import { Menu } from 'lucide-react'
 import Link from 'next/link'
 import { site } from '@/lib/constants/site'
 
-const upcomingPages = ['Our Team', 'Contact']
-type CurrentPage = 'home' | 'about' | 'services' | 'blog'
+type CurrentPage = 'home' | 'about' | 'services' | 'blog' | 'contact'
 
 function NavigationLinks({ currentPage }: { currentPage: CurrentPage }) {
   return (
@@ -28,11 +27,11 @@ function NavigationLinks({ currentPage }: { currentPage: CurrentPage }) {
           Blog
         </Link>
       </li>
-      {upcomingPages.map((label) => (
-        <li key={label}>
-          <span role="link" aria-disabled="true" className="opacity-85">{label}</span>
-        </li>
-      ))}
+      <li>
+        <Link href="/contact" aria-current={currentPage === 'contact' ? 'page' : undefined} className="block underline-offset-4 hover:underline aria-[current=page]:underline lg:focus-visible:outline-surface">
+          Contact
+        </Link>
+      </li>
     </ul>
   )
 }
