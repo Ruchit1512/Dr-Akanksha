@@ -1,14 +1,15 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
-export function PhotoPageHero({ titleId, label, image, children }: {
+export function PhotoPageHero({ titleId, label, image, children, compact = false }: {
   titleId: string
   label: string
   image: string
   children: ReactNode
+  compact?: boolean
 }) {
   return (
-    <section aria-labelledby={titleId} className="relative isolate flex min-h-[max(30rem,100svh)] items-end bg-forest">
+    <section aria-labelledby={titleId} className={`relative isolate flex items-end bg-forest ${compact ? 'min-h-[max(24rem,62svh)]' : 'min-h-[max(30rem,100svh)]'}`}>
       <Image
         src={image}
         alt=""
