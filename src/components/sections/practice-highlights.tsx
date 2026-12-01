@@ -46,7 +46,7 @@ export function PracticeHighlights() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section aria-label="Practice statistics" className="site-container relative z-10 -mt-8 md:-mt-16">
+    <section aria-labelledby="statistics-title" className="site-container relative z-10 -mt-8 md:-mt-16">
       <motion.div
         ref={cardRef}
         initial={false}
@@ -54,7 +54,10 @@ export function PracticeHighlights() {
         transition={{ duration: reduceMotion ? 0 : 0.55, ease: 'easeOut' }}
         className="rounded-panel border border-forest/15 bg-sage px-gutter py-2 text-forest md:py-10"
       >
-        <p className="pt-3 text-center text-xs font-semibold tracking-wide uppercase md:pt-0 md:pb-4">
+        <h2 id="statistics-title" className="pt-3 text-center text-heading md:pt-0">
+          The practice <span className="text-heading-accent">in numbers</span>
+        </h2>
+        <p className="mt-2 text-center text-xs font-semibold tracking-wide uppercase md:pb-4">
           Demo figures
         </p>
         <ul className="grid divide-y divide-forest/25 text-center md:grid-cols-3 md:divide-x md:divide-y-0">

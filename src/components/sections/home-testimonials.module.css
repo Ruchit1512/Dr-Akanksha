@@ -1,0 +1,73 @@
+.viewport {
+  --card-gap: 1rem;
+  --card-width: 78vw;
+  --edge-peek: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rail,
+.cards {
+  display: flex;
+  width: max-content;
+}
+
+.cards {
+  gap: var(--card-gap);
+  padding-inline: var(--card-gap);
+}
+
+.card {
+  width: var(--card-width);
+}
+
+.duplicate {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .viewport {
+    --card-gap: 1.25rem;
+    --card-width: 43vw;
+  }
+}
+
+@media (min-width: 64rem) {
+  .viewport {
+    --card-gap: 1.5rem;
+    --card-width: calc((85vw - 3rem) / 3);
+    --edge-peek: 5vw;
+    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewport {
+    overflow: clip;
+  }
+
+  .rail {
+    animation: marquee 85s linear infinite paused;
+  }
+
+  .viewport[data-visible='true'] .rail {
+    animation-play-state: running;
+  }
+
+  .content:has(button:focus-visible) .rail {
+    animation-play-state: paused;
+  }
+
+  .cards {
+    padding-inline: 0 var(--card-gap);
+  }
+
+  .duplicate {
+    display: flex;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(calc(-1 * var(--edge-peek))); }
+    to { transform: translateX(calc(-50% - var(--edge-peek))); }
+  }
+}

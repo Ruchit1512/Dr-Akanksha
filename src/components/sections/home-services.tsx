@@ -93,7 +93,9 @@ export function HomeServices() {
           className="motion-reduce:transform-none! motion-reduce:opacity-100!"
         >
           <p className="mb-3 text-sm font-semibold tracking-[0.16em] text-forest uppercase">Counselling services</p>
-          <h2 id="services-title" className="text-heading text-balance">Support through life’s changes</h2>
+          <h2 id="services-title" className="text-heading text-balance">
+            <span className="text-heading-accent">Support</span> through life’s changes
+          </h2>
           <p className="mt-2 text-sm">Topics you might wish to explore in counselling.</p>
           <ol className={`${styles.cards} mt-6 md:mt-8`}>
             {supportTopics.map((topic, index) => (

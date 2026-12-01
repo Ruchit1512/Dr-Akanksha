@@ -18,7 +18,7 @@ export function HomeHero() {
       <div className="site-container hero-entrance hero-scroll-fade relative pt-32 pb-28 text-center text-surface md:pb-40">
         <p className="mb-3 text-sm font-semibold tracking-[0.18em] text-sage uppercase [--entrance-delay:600ms]">Psychology &amp; counselling</p>
         <h1 id="hero-title" className="mx-auto max-w-[24ch] text-display text-balance text-surface [--entrance-delay:1200ms]">
-          A space to talk, reflect, and find support.
+          <span className="text-heading-accent-light">A space to talk,</span> reflect, and find support.
         </h1>
         <p className="mx-auto mt-5 max-w-prose text-base [--entrance-delay:1800ms] sm:text-lg">
           Dr. Akanksha offers a welcoming space to talk through what&apos;s on your mind and explore what support could look like for you.

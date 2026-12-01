@@ -36,7 +36,7 @@ export function HomeAbout() {
         >
           <p className="mb-3 text-sm font-semibold tracking-[0.16em] text-forest uppercase">About {site.name}</p>
           <h2 id="about-title" className="max-w-[20ch] text-heading text-balance">
-            A listening ear and space to reflect
+            <span className="text-heading-accent">A listening ear</span> and space to reflect
           </h2>
           <p className="mt-5 text-lg">
             Counselling offers time to talk through what you’re experiencing and reflect on how it affects your everyday life.
